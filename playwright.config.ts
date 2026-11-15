@@ -12,6 +12,7 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     // Auth.js needs a secret to render /admin; tests never sign in.
-    env: { AUTH_SECRET: "e2e-only", AUTH_TRUST_HOST: "true" },
+    // An invalid DATABASE_URL keeps tests off any real database and exercises the error fallback.
+    env: { AUTH_SECRET: "e2e-only", AUTH_TRUST_HOST: "true", DATABASE_URL: "invalid" },
   },
 });

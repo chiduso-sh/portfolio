@@ -5,6 +5,7 @@ import { and, count, eq, gt } from "drizzle-orm";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { z } from "zod";
+import { profile } from "@/content/profile";
 import { getDb } from "@/db";
 import { messages } from "@/db/schema";
 import { contactSchema, type ContactState } from "@/lib/contact";
@@ -30,22 +31,33 @@ export async function submitContact(
     return { status: "error", errors: z.flattenError(parsed.error).fieldErrors, values };
   }
 
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const ipHash = createHash("sha256")
-    .update(ip + serverEnv().AUTH_SECRET)
-    .digest("hex");
-  const db = getDb();
+  try {
+    const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    const ipHash = createHash("sha256")
+      .update(ip + serverEnv().AUTH_SECRET)
+      .digest("hex");
+    const db = getDb();
 
-  const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
-  const [{ recent }] = await db
-    .select({ recent: count() })
-    .from(messages)
-    .where(and(eq(messages.ipHash, ipHash), gt(messages.createdAt, oneHourAgo)));
-  if (recent >= MESSAGES_PER_HOUR) {
-    return { status: "error", notice: "Too many messages. Please try again in an hour.", values };
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+    const [{ recent }] = await db
+      .select({ recent: count() })
+      .from(messages)
+      .where(and(eq(messages.ipHash, ipHash), gt(messages.createdAt, oneHourAgo)));
+    if (recent >= MESSAGES_PER_HOUR) {
+      return { status: "error", notice: "Too many messages. Please try again in an hour.", values };
+    }
+
+    await db.insert(messages).values({ ...parsed.data, ipHash });
+  } catch (error) {
+    // Misconfiguration or a database outage: log it for the owner, give the visitor a way through.
+    console.error("Contact form failed to save a message", error);
+    return {
+      status: "error",
+      notice: `Something went wrong on my end. Please email me at ${profile.email}.`,
+      values,
+    };
   }
 
-  await db.insert(messages).values({ ...parsed.data, ipHash });
   // The message is saved either way; email delivery shouldn't make the visitor wait.
   after(() => sendNotification(parsed.data));
 

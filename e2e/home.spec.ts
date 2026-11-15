@@ -26,6 +26,15 @@ test("contact form reports validation errors from the server", async ({ page }) 
   await expect(page.getByLabel("Email")).toHaveValue("ada@example.com");
 });
 
+test("contact form falls back to email when the backend is unavailable", async ({ page }) => {
+  await page.goto("/#contact");
+  await page.getByLabel("Name").fill("Ada");
+  await page.getByLabel("Email").fill("ada@example.com");
+  await page.getByLabel("Message").fill("Hello, I have a role for you.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(`Please email me at ${profile.email}`)).toBeVisible();
+});
+
 test("admin inbox asks for sign-in", async ({ page }) => {
   await page.goto("/admin");
   await expect(page.getByRole("button", { name: "Sign in with GitHub" })).toBeVisible();
