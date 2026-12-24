@@ -60,18 +60,20 @@ export const projects: Project[] = [
     repo: "https://github.com/chiduso-sh/glocoupon",
   },
   {
+    slug: "wsh-alive",
+    name: "WSH Alive",
+    summary:
+      "Fitness and wellness journal with a Gemini-powered assistant that finds articles, opens pages and signs visitors up to a double opt-in newsletter.",
+    stack: ["Next.js", "TypeScript", "Vercel AI SDK", "Resend"],
+    live: "https://wsh-alive.vercel.app",
+    repo: "https://github.com/chiduso-sh/wsh-alive",
+  },
+  {
     slug: "geldboerse",
     name: "Geldbörse",
     summary:
       "Android budgeting app that logs income and spending from Nigerian bank and fintech alerts, then asks for a one-tap category. Data never leaves the phone.",
     stack: ["Kotlin", "Jetpack Compose"],
-  },
-  {
-    slug: "academicel",
-    name: "Academicel",
-    summary:
-      "AI research platform: multi-source paper search across arXiv and Semantic Scholar, streamed AI summaries, a PDF library and a citation generator.",
-    stack: ["Next.js", "TypeScript", "Claude API"],
   },
 ];
 
