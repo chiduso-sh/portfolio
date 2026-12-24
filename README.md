@@ -1,6 +1,6 @@
 # chiduso — portfolio
 
-Personal portfolio of Chiduso David Arinze, a full-stack developer. It's a Next.js 16 app with a contact backend (Postgres + email) and an owner-only admin inbox.
+Personal portfolio of Chiduso David Arinze, a software engineer. It's a Next.js 16 app with a contact backend (Postgres + email) and an owner-only admin inbox.
 
 - What it does and why: [docs/requirements.md](docs/requirements.md)
 - Stack decision: [docs/adr/0001-nextjs-full-stack.md](docs/adr/0001-nextjs-full-stack.md)

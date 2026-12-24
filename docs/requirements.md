@@ -1,6 +1,6 @@
 # Requirements
 
-Personal portfolio for Chiduso David Arinze, a full-stack developer in Lagos. It should get a recruiter or client from "who is this?" to "let's talk" in one visit.
+Personal portfolio for Chiduso David Arinze, a software engineer in Lagos. It should get a recruiter or client from "who is this?" to "let's talk" in one visit.
 
 ## Functional
 

@@ -18,7 +18,7 @@ export type Role = {
 
 export const profile = {
   name: "Chiduso David Arinze",
-  headline: "Full-stack developer",
+  headline: "Software engineer",
   location: "Lagos, Nigeria",
   email: "chiduso.arinze@gmail.com",
   github: "https://github.com/chiduso-sh",
@@ -26,7 +26,7 @@ export const profile = {
   intro:
     "I build web apps end to end — schema, API, interface and deploy — and I care about the parts users never see working.",
   about: [
-    "I'm a full-stack developer based in Lagos. Most of what I ship is TypeScript: Next.js or React on the front, Node.js and Postgres behind it, deployed and running rather than sitting in a repo.",
+    "I'm a software engineer based in Lagos. Most of what I ship is TypeScript: Next.js or React on the front, Node.js and Postgres behind it, deployed and running rather than sitting in a repo.",
     "By day I'm an engineering intern on payment disbursement APIs: debugging payout failures, tracing transactions through production data and reproducing integration issues in the sandbox. It taught me that money moves in integer minor units, requests must be idempotent, and the audit trail matters as much as the fix.",
   ],
 };
@@ -51,12 +51,12 @@ export const projects: Project[] = [
     repo: "https://github.com/chiduso-sh/verdant-supply-co",
   },
   {
-    slug: "glocoupon",
-    name: "Glocoupon",
+    slug: "datacoupon",
+    name: "Datacoupon",
     summary:
-      "Platform for creating, tracking and redeeming data coupons, with a full admin backend. Designed, built and deployed solo.",
+      "Platform for creating, tracking and redeeming mobile data coupons, with a full admin backend. Built solo for Muzzlab Technologies.",
     stack: ["React", "Node.js", "Express", "MongoDB", "JWT auth"],
-    live: "https://glocoupon.vercel.app",
+    live: "https://www.datacoupon.ng",
     repo: "https://github.com/chiduso-sh/glocoupon",
   },
   {
