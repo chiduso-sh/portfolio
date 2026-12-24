@@ -57,7 +57,6 @@ export const projects: Project[] = [
       "Platform for creating, tracking and redeeming mobile data coupons, with a full admin backend. Built solo for Muzzlab Technologies.",
     stack: ["React", "Node.js", "Express", "MongoDB", "JWT auth"],
     live: "https://www.datacoupon.ng",
-    repo: "https://github.com/chiduso-sh/glocoupon",
   },
   {
     slug: "wsh-alive",
