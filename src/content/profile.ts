@@ -27,7 +27,7 @@ export const profile = {
     "I build web apps end to end — schema, API, interface and deploy — and I care about the parts users never see working.",
   about: [
     "I'm a full-stack developer based in Lagos. Most of what I ship is TypeScript: Next.js or React on the front, Node.js and Postgres behind it, deployed and running rather than sitting in a repo.",
-    "By day I do technical support on payment disbursement APIs, tracing transactions through production data and reproducing integration issues before they reach engineering. It taught me that money moves in integer minor units, requests must be idempotent, and the audit trail matters as much as the fix.",
+    "By day I'm an engineering intern on payment disbursement APIs: debugging payout failures, tracing transactions through production data and reproducing integration issues in the sandbox. It taught me that money moves in integer minor units, requests must be idempotent, and the audit trail matters as much as the fix.",
   ],
 };
 
@@ -79,14 +79,15 @@ export const projects: Project[] = [
 
 export const experience: Role[] = [
   {
-    title: "Technical Support Intern",
+    title: "Engineering Intern",
     company: "Chrisborough Solutions",
     period: "May 2026 — Present",
     location: "Lagos · Hybrid",
     points: [
-      "Investigate merchant and partner issues on the payout API, isolating whether the fault is in the integration, the payload or the platform.",
-      "Reproduce issues against the sandbox API so engineering receives a confirmed reproduction, not a report.",
-      "Trace transaction state in production with SQL and Metabase; verify API behaviour in Postman.",
+      "Debug failures on the payout API: reproduce the behaviour, isolate the failure point, and pin the cause to the integration, the request payload or the platform.",
+      "Trace transaction state through production data with SQL and Metabase to establish what actually happened against what was reported.",
+      "Test API behaviour in the sandbox with Postman, checking payloads, status codes and error responses, so every escalated issue comes with a confirmed reproduction.",
+      "Work directly with partners' technical contacts to resolve integration issues.",
     ],
   },
 ];
